@@ -13,7 +13,7 @@ export default function Hero() {
       </h1>
       <p className="mt-4 font-serif text-xl italic text-white sm:text-2xl">Estudio de uñas</p>
       <div className="mt-12 flex flex-col items-center gap-6">
-        <Button text="Agenda tu cita" href="#reservar" />
+        <Button text="Realizar Cotización" href="#reservar" />
         <TextLink text="Administración" href="/admin" />
       </div>
     </section>
