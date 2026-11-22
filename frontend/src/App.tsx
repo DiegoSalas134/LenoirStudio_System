@@ -1,10 +1,13 @@
 import Header from "./components/organisms/Header";
+import Hero from "./components/organisms/Hero";
 
 export default function App() {
   return (
     <>
       <Header />
-      <main id="inicio" className="min-h-screen" />
+      <main>
+        <Hero />
+      </main>
     </>
   );
 }
