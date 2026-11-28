@@ -6,6 +6,7 @@ import Select from "../../components/atoms/Select";
 import FormField from "../../components/molecules/FormField";
 import { getErrorMessage } from "../../config/errors";
 import { formatMoney } from "../../utils/format";
+import { IMAGE_ACCEPT, validateImage } from "../../utils/image";
 import { calculateQuote, getCatalog, saveQuote } from "../services/quotes.service";
 import type { Catalog, QuoteInput, QuoteResult, SavedQuote } from "../types/Quote";
 import DecorationPicker from "./DecorationPicker";
@@ -14,8 +15,7 @@ import RemovalPicker from "./RemovalPicker";
 
 const MAX_LENGTH = 9;
 const MAX_EXTRA_TONES = 20;
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
-const PHOTO_TYPES = ["image/jpeg", "image/png"];
+
 
 type QuoteSectionProps = {
   onSaved?: (quote: SavedQuote) => void;
@@ -88,19 +88,10 @@ export default function QuoteSection({ onSaved }: QuoteSectionProps) {
   }, [input]);
 
   const handlePhoto = (file: File | null) => {
-    setPhotoError("");
     setSaveError("");
-    if (!file) {
-      setPhoto(null);
-    } else if (!PHOTO_TYPES.includes(file.type)) {
-      setPhoto(null);
-      setPhotoError("Solo se permiten imágenes JPG o PNG.");
-    } else if (file.size > MAX_PHOTO_BYTES) {
-      setPhoto(null);
-      setPhotoError("La imagen no puede pesar más de 5 MB.");
-    } else {
-      setPhoto(file);
-    }
+    const error = file ? validateImage(file) : null;
+    setPhotoError(error ?? "");
+    setPhoto(file && !error ? file : null);
   };
 
   const handleSave = async () => {
@@ -209,7 +200,7 @@ export default function QuoteSection({ onSaved }: QuoteSectionProps) {
               >
                 <FileInput
                   id="referencePhoto"
-                  accept="image/jpeg,image/png"
+                  accept={IMAGE_ACCEPT}
                   fileName={photo?.name}
                   onChange={handlePhoto}
                 />
