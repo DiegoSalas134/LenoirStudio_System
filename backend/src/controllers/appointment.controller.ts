@@ -30,6 +30,10 @@ export class AppointmentController {
     res.status(200).json(await AppointmentService.cancel(String(req.params["code"])));
   };
 
+  static complete = async (req: Request, res: Response): Promise<void> => {
+    res.status(200).json(await AppointmentService.complete(String(req.params["code"])));
+  };
+
   static receipt = async (req: Request, res: Response): Promise<void> => {
     const filePath = await AppointmentService.getReceiptPath(String(req.params["code"]));
     res.sendFile(filePath, (error) => {

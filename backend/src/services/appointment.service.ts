@@ -11,7 +11,7 @@ export interface ConfirmInput {
 
 const ADMIN_API = "/api/v1/admin";
 
-// Admin side of the appointment lifecycle: PENDING -> CONFIRMED / CANCELLED, CONFIRMED -> CANCELLED
+// Admin side of the appointment lifecycle: PENDING -> CONFIRMED / CANCELLED, CONFIRMED -> COMPLETED / CANCELLED
 export class AppointmentService {
   static async list(status: AppointmentStatus | undefined) {
     const rows = await Appointment.findAll({
@@ -71,6 +71,21 @@ export class AppointmentService {
         throw new AppError(409, "INVALID_STATUS", `Only PENDING or CONFIRMED appointments can be cancelled (this one is ${appointment.status})`);
       }
       await appointment.update({ status: "CANCELLED", activeSlot: null }, { transaction });
+      return { code: appointment.code, status: appointment.status };
+    });
+  }
+
+  static async complete(code: string) {
+    return sequelize.transaction(async (transaction) => {
+      const appointment = await Appointment.findOne({ where: { code }, transaction, lock: transaction.LOCK.UPDATE });
+      if (!appointment) throw new AppError(404, "NOT_FOUND", "Appointment not found");
+      if (appointment.status !== "CONFIRMED") {
+        throw new AppError(409, "INVALID_STATUS", `Only CONFIRMED appointments can be completed (this one is ${appointment.status})`);
+      }
+      if (appointment.slotStart.getTime() > Date.now()) {
+        throw new AppError(409, "APPOINTMENT_NOT_STARTED", "The appointment cannot be completed before its start time");
+      }
+      await appointment.update({ status: "COMPLETED", activeSlot: null }, { transaction });
       return { code: appointment.code, status: appointment.status };
     });
   }

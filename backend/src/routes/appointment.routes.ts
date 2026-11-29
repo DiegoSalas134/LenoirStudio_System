@@ -31,6 +31,7 @@ export class AppointmentRoutes {
     router.get("/:code/receipt", appointmentCodeValidator, validate, AppointmentController.receipt);
     router.patch("/:code/confirm", confirmValidator, validate, AppointmentController.confirm);
     router.patch("/:code/cancel", appointmentCodeValidator, validate, AppointmentController.cancel);
+    router.patch("/:code/complete", appointmentCodeValidator, validate, AppointmentController.complete);
     return router;
   }
 }
