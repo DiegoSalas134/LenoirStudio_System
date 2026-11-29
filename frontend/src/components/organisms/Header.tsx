@@ -2,8 +2,6 @@ import NavMenu from "../molecules/NavMenu";
 
 const links = [
   { text: "Inicio", href: "#inicio", isActive: true },
-  { text: "Servicios", href: "#servicios" },
-  { text: "Reservar", href: "#reservar" },
   { text: "Contacto", href: "#contacto" },
 ];
 

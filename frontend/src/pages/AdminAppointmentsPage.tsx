@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AppointmentCard from "../admin/components/AppointmentCard";
-import { cancelAppointment, confirmAppointment, getAppointments } from "../admin/services/admin.service";
+import {
+  cancelAppointment,
+  completeAppointment,
+  confirmAppointment,
+  getAppointments,
+} from "../admin/services/admin.service";
 import type { AdminAppointment, AppointmentStatus, ConfirmInput } from "../admin/types/AdminAppointment";
 import { logout } from "../auth/services/auth.service";
 import Button from "../components/atoms/Button";
@@ -60,6 +65,7 @@ export default function AdminAppointmentsPage() {
 
   const handleConfirm = (code: string, input: ConfirmInput) => run(() => confirmAppointment(code, input));
   const handleCancel = (code: string) => run(() => cancelAppointment(code));
+  const handleComplete = (code: string) => run(() => completeAppointment(code));
 
   const handleLogout = async () => {
     try {
@@ -102,6 +108,7 @@ export default function AdminAppointmentsPage() {
               appointment={appointment}
               onConfirm={handleConfirm}
               onCancel={handleCancel}
+              onComplete={handleComplete}
             />
           ))}
         </div>

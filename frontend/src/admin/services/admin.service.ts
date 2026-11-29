@@ -15,3 +15,7 @@ export const confirmAppointment = async (code: string, input: ConfirmInput): Pro
 export const cancelAppointment = async (code: string): Promise<void> => {
   await client.patch(`/admin/appointments/${code}/cancel`);
 };
+
+export const completeAppointment = async (code: string): Promise<void> => {
+  await client.patch(`/admin/appointments/${code}/complete`);
+};
