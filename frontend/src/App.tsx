@@ -1,30 +1,23 @@
-import { useState } from "react";
-import BookingSection from "./appointments/components/BookingSection";
-import Footer from "./components/organisms/Footer";
-import Header from "./components/organisms/Header";
-import Hero from "./components/organisms/Hero";
-import QuoteSection from "./quotes/components/QuoteSection";
-import type { SavedQuote } from "./quotes/types/Quote";
+import { Navigate, Route, Routes } from "react-router-dom";
+import RequireAdmin from "./auth/components/RequireAdmin";
+import AdminAppointmentsPage from "./pages/AdminAppointmentsPage";
+import AdminLoginPage from "./pages/AdminLoginPage";
+import LandingPage from "./pages/LandingPage";
 
 export default function App() {
-  const [showQuote, setShowQuote] = useState(false);
-  const [savedQuote, setSavedQuote] = useState<SavedQuote | null>(null);
-
-  const startQuote = () => {
-    // If the section is already open, just bring it into view again.
-    if (showQuote) document.getElementById("cotizar")?.scrollIntoView({ behavior: "smooth" });
-    setShowQuote(true);
-  };
-
   return (
-    <>
-      <Header />
-      <main>
-        <Hero onStartQuote={startQuote} />
-        {showQuote && <QuoteSection onSaved={setSavedQuote} />}
-        {savedQuote && <BookingSection quote={savedQuote} />}
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route
+        path="/admin"
+        element={
+          <RequireAdmin>
+            <AdminAppointmentsPage />
+          </RequireAdmin>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
