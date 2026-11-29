@@ -1,20 +1,30 @@
-import { useEffect, useState } from "react";
-import { client } from "./config/axios";
+import { useState } from "react";
+import BookingSection from "./appointments/components/BookingSection";
+import Footer from "./components/organisms/Footer";
+import Header from "./components/organisms/Header";
+import Hero from "./components/organisms/Hero";
+import QuoteSection from "./quotes/components/QuoteSection";
+import type { SavedQuote } from "./quotes/types/Quote";
 
 export default function App() {
-  const [status, setStatus] = useState("Checking backend...");
+  const [showQuote, setShowQuote] = useState(false);
+  const [savedQuote, setSavedQuote] = useState<SavedQuote | null>(null);
 
-  useEffect(() => {
-    client
-      .get("/health")
-      .then((res) => setStatus(`Backend OK (${res.status})`))
-      .catch(() => setStatus("Backend unreachable"));
-  }, []);
+  const startQuote = () => {
+    // If the section is already open, just bring it into view again.
+    if (showQuote) document.getElementById("cotizar")?.scrollIntoView({ behavior: "smooth" });
+    setShowQuote(true);
+  };
 
   return (
-    <main className="p-8">
-      <h1 className="text-3xl font-bold text-pink-600">Lenoir Studio</h1>
-      <p className="mt-2 text-gray-700">{status}</p>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero onStartQuote={startQuote} />
+        {showQuote && <QuoteSection onSaved={setSavedQuote} />}
+        {savedQuote && <BookingSection quote={savedQuote} />}
+      </main>
+      <Footer />
+    </>
   );
 }
