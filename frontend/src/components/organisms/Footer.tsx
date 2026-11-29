@@ -3,16 +3,16 @@ import SocialLinks from "../molecules/SocialLinks";
 
 // Replace the placeholder values with the real contact data.
 const fields = [
-  { label: "Teléfono / WhatsApp", value: "Por definir" },
+  { label: "Teléfono / WhatsApp", value: "+52 449 243 8866" },
   { label: "Correo", value: "Por definir" },
-  { label: "Ubicación", value: "Por definir" },
-  { label: "Horario", value: "Por definir" },
+  { label: "Ubicación", value: "Alamo 406A, El Sol, 20030, Ags." },
+  { label: "Horario", value: "10:00 - 13:00 -  " },
 ];
 
 // Replace each href with the real profile URL.
 const socials = [
   { text: "Instagram", href: "#" },
-  { text: "TikTok", href: "#" },
+  { text: "TikTok", href: "https://www.tiktok.com/@lenoir__studio?lang=es" },
   { text: "WhatsApp", href: "#" },
 ];
 

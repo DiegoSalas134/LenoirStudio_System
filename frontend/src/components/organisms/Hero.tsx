@@ -13,7 +13,7 @@ export default function Hero({ onStartQuote }: HeroProps) {
       className="flex min-h-screen flex-col items-center justify-center bg-carbon px-6 text-center"
     >
       <h1>
-        <Logo />
+        <Logo className="w-72 text-[#F3E7D5] sm:w-[32rem] md:w-[38rem]" />
       </h1>
       <p className="mt-4 font-serif text-xl italic text-white sm:text-2xl">Estudio de uñas</p>
       <div className="mt-12 flex flex-col items-center gap-6">

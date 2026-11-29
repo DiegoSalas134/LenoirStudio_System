@@ -17,9 +17,9 @@ const BOOKING_DAYS_AHEAD = 14;
 
 // Replace the placeholder values with the studio's real deposit data.
 const depositData = [
-  { label: "Banco", value: "Por definir" },
-  { label: "CLABE", value: "Por definir" },
-  { label: "Titular", value: "Por definir" },
+  { label: "Banco", value: "Nu" },
+  { label: "CLABE", value: "638180000133131316" },
+  { label: "Titular", value: "Sofía Miranda Becerra" },
 ];
 
 type SelectedSlot = { date: string; block: AvailabilityBlock };

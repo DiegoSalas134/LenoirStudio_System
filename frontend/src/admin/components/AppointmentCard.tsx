@@ -14,26 +14,39 @@ type AppointmentCardProps = {
   appointment: AdminAppointment;
   onConfirm: (code: string, input: ConfirmInput) => Promise<void>;
   onCancel: (code: string) => Promise<void>;
+  onComplete: (code: string) => Promise<void>;
 };
 
-export default function AppointmentCard({ appointment, onConfirm, onCancel }: AppointmentCardProps) {
+export default function AppointmentCard({ appointment, onConfirm, onCancel, onComplete }: AppointmentCardProps) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const handleCancel = async () => {
-    if (!window.confirm("¿Cancelar esta cita? El horario quedará libre otra vez.")) return;
+  const { status } = appointment;
+  // The backend is the one that enforces this rule; the button is only disabled to make it clear.
+  const hasStarted = new Date(appointment.slotStart).getTime() <= Date.now();
+
+  const runAction = async (action: () => Promise<void>) => {
     setBusy(true);
     setError("");
     try {
-      await onCancel(appointment.code);
-    } catch (cancelError) {
-      setError(getErrorMessage(cancelError));
+      await action();
+    } catch (actionError) {
+      setError(getErrorMessage(actionError));
+    } finally {
       setBusy(false);
     }
   };
 
-  const { status } = appointment;
+  const handleCancel = () => {
+    if (!window.confirm("¿Cancelar esta cita? El horario quedará libre otra vez.")) return;
+    return runAction(() => onCancel(appointment.code));
+  };
+
+  const handleComplete = () => {
+    if (!window.confirm("¿Marcar esta cita como completada?")) return;
+    return runAction(() => onComplete(appointment.code));
+  };
 
   return (
     <article className="border-b border-divider-light py-8">
@@ -77,7 +90,10 @@ export default function AppointmentCard({ appointment, onConfirm, onCancel }: Ap
         <ConfirmForm
           code={appointment.code}
           estimatedTotal={appointment.estimatedTotal}
-          onSubmit={(input) => onConfirm(appointment.code, input)}
+          onSubmit={async (input) => {
+            await onConfirm(appointment.code, input);
+            setConfirming(false);
+          }}
           onClose={() => setConfirming(false)}
         />
       )}
@@ -85,8 +101,20 @@ export default function AppointmentCard({ appointment, onConfirm, onCancel }: Ap
       {!confirming && (status === "PENDING" || status === "CONFIRMED") && (
         <div className="mt-6 flex flex-wrap gap-4">
           {status === "PENDING" && <Button text="Confirmar cita" variant="dark" onClick={() => setConfirming(true)} />}
+          {status === "CONFIRMED" && (
+            <Button
+              text="Marcar como completada"
+              variant="dark"
+              disabled={busy || !hasStarted}
+              onClick={handleComplete}
+            />
+          )}
           <Button text="Cancelar cita" variant="dark" disabled={busy} onClick={handleCancel} />
         </div>
+      )}
+
+      {status === "CONFIRMED" && !hasStarted && !confirming && (
+        <p className="mt-4 text-xs text-charcoal">Podrás marcarla como completada cuando inicie la cita.</p>
       )}
 
       {error && (

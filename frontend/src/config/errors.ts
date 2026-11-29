@@ -16,6 +16,7 @@ const MESSAGES: Record<string, string> = {
   FORBIDDEN: "No tienes permiso para esta acción.",
   INVALID_STATUS: "Esta cita ya cambió de estado. Actualiza la lista.",
   INVALID_DEPOSIT: "El depósito no puede ser mayor al total final.",
+  APPOINTMENT_NOT_STARTED: "La cita todavía no ha comenzado, aún no se puede marcar como completada.",
 };
 
 export function getErrorCode(error: unknown): string | undefined {
